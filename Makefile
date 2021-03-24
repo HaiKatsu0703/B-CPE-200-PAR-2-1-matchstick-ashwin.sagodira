@@ -10,7 +10,9 @@ SRC	=	main.c	\
 		src/my_putstr.c	\
 		src/my_strlen.c	\
 		src/my_getnbr.c	\
-		src/create_map.c
+		src/line.c	\
+		src/error_handling.c	\
+		src/print.c
 
 OBJ	=	$(SRC:.c=.o)
 

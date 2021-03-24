@@ -7,21 +7,42 @@
 
 #include "matchstick.h"
 
+char **get_line(char **str, int max)
+{
+    char *line = malloc(sizeof(char) * 100);
+    char *match = malloc(sizeof(char) * 100);
+    size_t len = 0;
+    ssize_t nread;
+
+    my_putstr("Line: ");
+    if (nread = getline(&line, &len, stdin) == -1) {
+        my_putchar('\n');
+        exit(0);
+    }
+    my_putstr("Matches: ");
+    if (nread = getline(&match, &len, stdin) == -1) {
+        my_putchar('\n');
+        exit(0);
+    }
+    line[my_strlen(line) - 1] = '\0';
+    str = take_it_off(str, my_getnbr(line), my_getnbr(match));
+    //print(line, match);
+    return str;
+}
+
 int main(int ac, char **av)
 {
-    if (my_getnbr(av[1]) < 2) {
-        my_putstr("Argument too small\n");
-        return 84;
-    }
-    if (my_getnbr(av[1]) > 99) {
-        my_putstr("Argument too big\n");
-        return 84;
-    }
+    check(ac, av);
     char **str = create(my_getnbr(av[1]));
-    //for (int j = 0; j != my_getnbr(av[1]) + 2; j++) {
-    //    for (int i = 0; i <= my_getnbr(av[1]) * 2 + 1; i++)
-    //        my_putchar(str[j][i]);
-    //    my_putchar('\n');
-    //}
+
+    while (1) {
+        for (int j = 0; j != my_getnbr(av[1]) + 2; j++) {
+            for (int i = 0; i <= my_getnbr(av[1]) * 2 + 1; i++)
+                my_putchar(str[j][i]);
+            my_putchar('\n');
+        }
+        my_putchar('\n');
+        str = get_line(str, my_getnbr(av[2]));
+    }
     return 0;
 }

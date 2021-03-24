@@ -1,8 +1,8 @@
 /*
 ** EPITECH PROJECT, 2021
-** create_map
+** line
 ** File description:
-** create_map
+** line
 */
 
 #include "matchstick.h"
@@ -59,5 +59,21 @@ char **create(int size)
     }
     str = basic_line(str, pos, size);
 
+    return str;
+}
+
+char **take_it_off(char **str, int y, int nb)
+{
+    int i = 0;
+
+    for (i = 0; str[y][i] != '|'; i++) {
+    }
+    for (i; str[y][i] != ' ' && str[y][i] != '*'; i++) {
+    }
+    i--;
+    for (int z = 0; z != nb; z++) {
+        str[y][i] = ' ';
+        i--;
+    }
     return str;
 }
