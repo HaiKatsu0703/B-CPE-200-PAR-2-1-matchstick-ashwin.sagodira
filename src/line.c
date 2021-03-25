@@ -62,10 +62,35 @@ char **create(int size)
     return str;
 }
 
-char **take_it_off(char **str, int y, int nb)
+int matches_verification(char **str, int y, int nb, int y_max)
+{
+    int count = 0;
+
+    if (nb == 0) {
+        my_putstr("Error: you have to remove at least one match\n");
+        return 1;
+    }
+    if (y == 0 || y >= y_max) {
+        my_putstr("Error: this line is out of range\n");
+        return 1;
+    }
+    for (int i = 1; str[y][i] != '*'; i++)
+        if (str[y][i] == '|')
+            count++;
+    if (count < nb) {
+        my_putstr("Error: not enough matches\n");
+        return 1;
+    }
+    return 0;
+}
+
+char **take_it_off(char **str, int y, int nb, int y_max)
 {
     int i = 0;
 
+    if (matches_verification(str, y, nb, y_max) == 1) {
+        return str;
+    }
     for (i = 0; str[y][i] != '|'; i++) {
     }
     for (i; str[y][i] != ' ' && str[y][i] != '*'; i++) {
