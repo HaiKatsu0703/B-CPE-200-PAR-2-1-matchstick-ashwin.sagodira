@@ -62,7 +62,7 @@ char **create(int size)
     return str;
 }
 
-int matches_verification(char **str, int y, int nb, int y_max)
+int matches_verification(char **str, int y, int nb, game_s *game)
 {
     int count = 0;
 
@@ -70,7 +70,7 @@ int matches_verification(char **str, int y, int nb, int y_max)
         my_putstr("Error: you have to remove at least one match\n");
         return 1;
     }
-    if (y == 0 || y >= y_max) {
+    if (y == 0 || y >= game->y_max) {
         my_putstr("Error: this line is out of range\n");
         return 1;
     }
@@ -84,21 +84,25 @@ int matches_verification(char **str, int y, int nb, int y_max)
     return 0;
 }
 
-char **take_it_off(char **str, int y, int nb, int y_max)
+char **take_it_off(char **str, int y, int nb, game_s *game)
 {
     int i = 0;
 
-    if (matches_verification(str, y, nb, y_max) == 1) {
+    if (matches_verification(str, y, nb, game) == 1)
         return str;
-    }
     for (i = 0; str[y][i] != '|'; i++) {
     }
     for (i; str[y][i] != ' ' && str[y][i] != '*'; i++) {
     }
-    i--;
     for (int z = 0; z != nb; z++) {
-        str[y][i] = ' ';
+        str[y][i - 1] = ' ';
         i--;
     }
+    print(y, nb);
+    verification_before_ai(str, game);
+    if (game->game_stat == 2)
+        return str;
+    str = ai(str, game);
+    verification_after_ai(str, game);
     return str;
 }

@@ -13,17 +13,31 @@
 #include <fcntl.h>
 #include <stdio.h>
 
+typedef struct game_t {
+    int game_stat;
+    int y_max;
+    int x_max;
+    int max;
+}game_s;
+
 void my_putchar(char c);
 int my_putstr(char const *str);
 int my_strlen(char const *str);
 int my_getnbr(char const *str);
+int my_put_nbr(int nb);
 
 char **create(int size);
+void print_map(char **str, game_s *game);
 char **basic_line(char **str, int count, int size);
 char **middle(char **str, int pos, int size, int spaces);
-char **take_it_off(char **str, int y, int nb, int y_max);
+char **take_it_off(char **str, int y, int nb, game_s *game);
 
-void check(int ac, char **av);
-void print(char *line, char *match);
+int check(int ac, char **av);
+void verification_after_ai(char **str, game_s *game);
+void verification_before_ai(char **str, game_s *game);
+void print(int line, int match);
+void print_bigger_max(game_s *game);
+
+char **ai(char **str, game_s *game);
 
 #endif

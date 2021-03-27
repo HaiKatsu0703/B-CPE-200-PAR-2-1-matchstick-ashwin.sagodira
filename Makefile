@@ -10,9 +10,11 @@ SRC	=	main.c	\
 		src/my_putstr.c	\
 		src/my_strlen.c	\
 		src/my_getnbr.c	\
+		src/my_put_nbr.c	\
 		src/line.c	\
-		src/error_handling.c	\
-		src/print.c
+		src/verification.c	\
+		src/print.c	\
+		src/ai.c
 
 OBJ	=	$(SRC:.c=.o)
 
