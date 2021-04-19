@@ -7,7 +7,7 @@
 
 #include "matchstick.h"
 
-char **ai(char **str, game_s *game)
+char **ai(char **str, game_t *game)
 {
     int size = 1;
 

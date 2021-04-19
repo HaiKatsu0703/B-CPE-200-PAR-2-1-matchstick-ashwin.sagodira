@@ -16,7 +16,7 @@ void print(int line, int matche)
     my_putchar('\n');
 }
 
-void print_map(char **str, game_s *game)
+void print_map(char **str, game_t *game)
 {
     int size = 0;
 
@@ -30,7 +30,7 @@ void print_map(char **str, game_s *game)
     }
 }
 
-void print_bigger_max(game_s *game)
+void print_bigger_max(game_t *game)
 {
     my_putstr("Error: you cannot remove more than ");
     my_put_nbr(game->max);

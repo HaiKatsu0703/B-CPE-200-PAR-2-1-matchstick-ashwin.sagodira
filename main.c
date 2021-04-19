@@ -7,7 +7,7 @@
 
 #include "matchstick.h"
 
-void initialisation(game_s *game, char **av)
+void initialisation(game_t *game, char **av)
 {
     game->game_stat = 0;
     game->y_max = my_getnbr(av[1]) + 2;
@@ -15,19 +15,18 @@ void initialisation(game_s *game, char **av)
     game->max = my_getnbr(av[2]);
 }
 
-char **get_line(char **str, game_s *game)
+char **get_line(char **str, game_t *game)
 {
-    char *line = malloc(sizeof(char) * 100);
-    char *match = malloc(sizeof(char) * 100);
+    char *line = NULL;
+    char *match = NULL;
     size_t len = 0;
-    ssize_t nread;
 
     my_putstr("Your turn:\n");
     my_putstr("Line: ");
-    if (nread = getline(&line, &len, stdin) == -1)
+    if (getline(&line, &len, stdin) == -1)
         my_putchar('\n');
     my_putstr("Matches: ");
-    if (nread = getline(&match, &len, stdin) == -1)
+    if (getline(&match, &len, stdin) == -1)
         my_putchar('\n');
     if (my_getnbr(match) > game->max)
         print_bigger_max(game);
@@ -36,25 +35,32 @@ char **get_line(char **str, game_s *game)
     return str;
 }
 
-int main(int ac, char **av)
+int game_loop(game_t *game, char **str)
 {
-    game_s game;
-    initialisation(&game, av);
-    if (check(ac, av) == 1)
-        return 84;
-    char **str = create(my_getnbr(av[1]));
-
     while (1) {
-        print_map(str, &game);
-        if (game.game_stat == 2) {
+        print_map(str, game);
+        if (game->game_stat == 2) {
             my_putstr("You lost, too bad...\n");
             return 2;
         }
-        if (game.game_stat == 1) {
+        if (game->game_stat == 1) {
             my_putstr("I lost... snif... but I'll get you next time!!\n");
             return 1;
         }
         my_putchar('\n');
-        str = get_line(str, &game);
+        str = get_line(str, game);
     }
+}
+
+int main(int ac, char **av)
+{
+    game_t game;
+    int status = 0;
+    if (input_verification(ac, av) == 1)
+        return 84;
+    initialisation(&game, av);
+
+    char **str = create(my_getnbr(av[1]));
+    status = game_loop(&game, str);
+    return status;
 }

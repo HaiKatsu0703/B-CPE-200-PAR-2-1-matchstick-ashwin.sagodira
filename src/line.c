@@ -62,7 +62,7 @@ char **create(int size)
     return str;
 }
 
-int matches_verification(char **str, int y, int nb, game_s *game)
+int matches_verification(char **str, int y, int nb, game_t *game)
 {
     int count = 0;
 
@@ -84,7 +84,7 @@ int matches_verification(char **str, int y, int nb, game_s *game)
     return 0;
 }
 
-char **take_it_off(char **str, int y, int nb, game_s *game)
+char **take_it_off(char **str, int y, int nb, game_t *game)
 {
     int i = 0;
 
